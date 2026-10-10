@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+/* Colours from the app: Grandie red (the armour in the logo), steel greys
+   (the king) and the app's dark surfaces. Red is kept for primary actions. */
+@theme {
+  --color-ink: #0b0c0e;
+  --color-surface: #121316;
+  --color-raised: #17181b;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-text: #f3f4f6;
+  --color-steel: #aaafb8;
+  --color-muted: #8f95a1;
+  --color-grandie: #e4202d;
+  --color-grandie-deep: #c91320;
+  --color-grandie-darker: #b40a1b;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Helvetica, Arial,
+    sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    /* Keep anchored headings clear of the sticky navigation bar. */
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background: var(--color-ink);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-grandie);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: rgb(228 32 45 / 0.35);
+  }
+}
+
+@layer components {
+  /* A faint chessboard behind the hero, fading out towards the edges. */
+  .checker {
+    background-image: conic-gradient(rgb(255 255 255 / 0.035) 25%, transparent 0 50%, rgb(255 255 255 / 0.035) 0 75%, transparent 0);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black, transparent 75%);
+  }
+
+  .fade-up {
+    animation: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  /* FAQ disclosure marker. */
+  details > summary {
+    list-style: none;
+  }
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
+  details[open] .chevron {
+    transform: rotate(180deg);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .fade-up {
+    animation: none;
+  }
+  .chevron {
+    transition: none !important;
+  }
+}
