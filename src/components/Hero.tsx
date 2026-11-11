@@ -3,7 +3,7 @@ import logo from "@/assets/brand/grandie-logo.webp";
 import appIcon from "@/assets/brand/app-icon-64.png";
 import play from "@/assets/screenshots/play.webp";
 import { site } from "@/lib/site";
-import { DownloadButton, ReleaseFacts } from "./DownloadButton";
+import { DownloadButton, OtherPlatformLink, ReleaseFacts } from "./DownloadButton";
 import { GitHubIcon } from "./icons";
 import { Screenshot } from "./Screenshot";
 
@@ -21,15 +21,15 @@ export function Hero() {
           <Image src={appIcon} alt="" width={56} height={56} className="mb-6 rounded-[13px] lg:hidden" />
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-line bg-raised/70 px-3 py-1 text-xs font-medium text-steel">
             <span className="size-1.5 rounded-full bg-grandie" />
-            Free and open source · for macOS
+            Free and open source · for macOS and Windows
           </p>
           <h1 className="text-4xl leading-[1.08] font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl">
             Get better at chess, with Leela as your coach.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-steel">
             Play human-like Maia opponents and Leela Chess Zero at exactly your level, then let Grandie review every
-            game, drill your openings and serve puzzles at your rating. The engine runs on your Mac&apos;s GPU, so
-            everything stays on your computer.
+            game, drill your openings and serve puzzles at your rating. The engine runs on your own GPU, so everything
+            stays on your computer.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <DownloadButton />
@@ -43,6 +43,7 @@ export function Hero() {
           </div>
           <div className="mt-4">
             <ReleaseFacts />
+            <OtherPlatformLink />
           </div>
         </div>
 

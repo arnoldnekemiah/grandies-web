@@ -32,15 +32,15 @@ const rows: { eyebrow: string; title: string; text: string; points: string[]; im
   },
   {
     eyebrow: "Engines",
-    title: "Leela on your Mac's GPU",
-    text: "Grandie bundles Leela Chess Zero and finds the fastest way to run it on your Mac. Choose the network you want, and add Stockfish or any UCI engine for a second opinion.",
+    title: "Leela on your own GPU",
+    text: "Grandie bundles Leela Chess Zero and finds the fastest way to run it on your computer. Choose the network you want, and add Stockfish or any UCI engine for a second opinion.",
     points: [
-      "Metal on the GPU, or the CPU, picked by a benchmark",
+      "The GPU (Metal or DirectML) or the CPU, picked by a benchmark",
       "Networks from tiny to Leela's strongest",
       "Stockfish in one click, or any UCI engine",
     ],
     image: engines,
-    alt: "The Engines screen: Leela Chess Zero 0.32 on the Metal backend, Stockfish 19 as an analysis engine, and the list of Leela networks to install",
+    alt: "The Engines screen on a Mac: Leela Chess Zero 0.32 on the Metal backend, Stockfish 19 as an analysis engine, and the list of Leela networks to install",
   },
 ];
 

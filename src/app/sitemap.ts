@@ -3,7 +3,7 @@ import { siteUrl } from "@/lib/site";
 
 // A fixed date: under Cache Components, `new Date()` would make this dynamic.
 // Update it when the page content changes.
-const lastModified = "2026-10-10";
+const lastModified = "2026-11-11";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [{ url: siteUrl().toString(), lastModified, changeFrequency: "monthly", priority: 1 }];

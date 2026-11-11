@@ -1,3 +1,5 @@
+const releases = "https://github.com/Inad-Tech-World/grandie_chess/releases";
+
 /** Everything about the release in one place: change these when a new version ships. */
 export const site = {
   name: "Grandie Chess",
@@ -5,13 +7,18 @@ export const site = {
   company: { name: "Ikondesoft Limited", url: "https://www.ikondesoft.com" },
   /** First publication year, for the copyright notice. */
   since: 2026,
-  tagline: "Train chess on your Mac with Leela Chess Zero",
+  tagline: "Train chess on your Mac or PC with Leela Chess Zero",
   description:
-    "A free, open-source chess training app for macOS. Play human-like Maia opponents and Leela at your level, review every game, and train openings and tactics. Leela runs on your Mac's GPU.",
-  version: "0.1.0",
+    "A free, open-source chess training app for macOS and Windows. Play human-like Maia opponents and Leela at your level, review every game, and train openings and tactics. Leela runs on your own GPU.",
+  version: "0.2.0",
   minMacOS: "13",
-  downloadUrl: "https://github.com/Inad-Tech-World/grandie_chess/releases/latest/download/Grandie-Chess.dmg",
-  releasesUrl: "https://github.com/Inad-Tech-World/grandie_chess/releases",
+  minWindows: "10",
+  /** Fixed file names that GitHub redirects to the newest published release. */
+  downloads: {
+    mac: `${releases}/latest/download/Grandie-Chess.dmg`,
+    windows: `${releases}/latest/download/Grandie-Chess-Setup.exe`,
+  },
+  releasesUrl: releases,
   repoUrl: "https://github.com/Inad-Tech-World/grandie_chess",
   licenseUrl: "https://github.com/Inad-Tech-World/grandie_chess/blob/main/LICENSE",
 } as const;

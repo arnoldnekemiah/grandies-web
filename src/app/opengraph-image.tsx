@@ -29,7 +29,7 @@ export default function OpengraphImage() {
       >
         <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
           <div style={{ display: "flex", fontSize: 28, color: "#e4202d", fontWeight: 700, letterSpacing: 2 }}>
-            FREE FOR macOS
+            FREE FOR macOS AND WINDOWS
           </div>
           <div style={{ display: "flex", fontSize: 76, fontWeight: 800, marginTop: 16, lineHeight: 1.05 }}>
             {site.name}

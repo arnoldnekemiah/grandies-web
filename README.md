@@ -1,6 +1,6 @@
 # Grandie Chess website
 
-The landing page for [Grandie Chess](https://github.com/Inad-Tech-World/grandie_chess), a chess training app for macOS by [Ikondesoft Limited](https://www.ikondesoft.com). It's a single static page built with Next.js 16 (App Router), Tailwind CSS 4 and TypeScript, served at **https://grandies.ikondesoft.com** from Vercel.
+The landing page for [Grandie Chess](https://github.com/Inad-Tech-World/grandie_chess), a chess training app for macOS and Windows by [Ikondesoft Limited](https://www.ikondesoft.com). It's a single static page built with Next.js 16 (App Router), Tailwind CSS 4 and TypeScript, served at **https://grandies.ikondesoft.com** from Vercel.
 
 ## Develop
 
@@ -21,10 +21,13 @@ Canonical URLs, the sitemap, `robots.txt` and the social card always use `https:
 
 ## Updating for a new release
 
-Release details live in one file, [`src/lib/site.ts`](src/lib/site.ts): the version, the minimum macOS version, the links, the domain and the company details.
+Release details live in one file, [`src/lib/site.ts`](src/lib/site.ts): the version, the minimum macOS and Windows versions, the links, the domain and the company details.
 
-The **Download** button points to
-`https://github.com/Inad-Tech-World/grandie_chess/releases/latest/download/Grandie-Chess.dmg`. GitHub always redirects this link to the newest published release, so the button keeps working without changes. Only `version` needs bumping for the label.
+The **Download** buttons point to fixed file names under `https://github.com/Inad-Tech-World/grandie_chess/releases/latest/download/`: `Grandie-Chess.dmg` for macOS and `Grandie-Chess-Setup.exe` for Windows. GitHub always redirects these links to the newest published release, so the buttons keep working without changes. Only `version` needs bumping for the label.
+
+## macOS and Windows downloads
+
+The page is prerendered, so it can't know the visitor's system on the server. A one-line script in `<head>` (`src/lib/platform.ts`) sets `data-os="windows"` on `<html>` for visitors on Windows before the first paint, and the `win:` Tailwind variant (`src/app/globals.css`) then shows them the Windows button. Everyone else sees the macOS button. Both links are always in the HTML, a link to the other platform sits under the main buttons, and the Install section shows both.
 
 ## Content and assets
 

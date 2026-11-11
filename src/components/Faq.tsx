@@ -32,8 +32,12 @@ const faqs: { q: string; a: ReactNode }[] = [
     a: "Releases aren't signed with an Apple Developer ID or notarised yet, so macOS can't verify who made the app. Approve it once in System Settings → Privacy & Security → Open Anyway, and it opens normally from then on.",
   },
   {
-    q: "Which Macs does it run on?",
-    a: `Any Mac with macOS ${site.minMacOS} Ventura or later. The download is universal: it runs natively on Apple Silicon (M1 and later) and on Intel Macs. Leela runs on the GPU through Metal, and falls back to the CPU where that's faster.`,
+    q: "Why does Windows warn me when I open the installer?",
+    a: "The installer isn't code-signed yet, so Windows SmartScreen may say it protected your PC from an unknown publisher. Click More info, then Run anyway. The installer sets the app up for your account only and doesn't ask for administrator rights.",
+  },
+  {
+    q: "Which computers does it run on?",
+    a: `Any Mac with macOS ${site.minMacOS} Ventura or later: the download is universal, so it runs natively on Apple Silicon (M1 and later) and on Intel Macs. On a PC, it needs 64-bit Windows ${site.minWindows} (version 1809 or later) or Windows 11. Leela runs on the GPU, through Metal on a Mac and DirectML on any DirectX 12 graphics card in a PC, and on the CPU where that's faster or there's no such card.`,
   },
   {
     q: "Does it need an internet connection?",
@@ -45,7 +49,7 @@ const faqs: { q: string; a: ReactNode }[] = [
   },
   {
     q: "Where are my games stored?",
-    a: "In a database on your Mac, in your user Library's Application Support folder. Your games are never uploaded anywhere. Apart from the downloads and imports you start, the app only goes online to check GitHub for updates.",
+    a: "In a database on your computer: in your user Library's Application Support folder on a Mac, and in your AppData folder on Windows. Your games are never uploaded anywhere. Apart from the downloads and imports you start, the app only goes online to check GitHub for updates.",
   },
 ];
 

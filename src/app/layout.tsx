@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import { PlatformAttribute } from "@/components/PlatformAttribute";
+import { platformScript } from "@/lib/platform";
 import { site, siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -18,6 +20,8 @@ export const metadata: Metadata = {
     "Maia",
     "macOS",
     "Mac chess app",
+    "Windows",
+    "Windows chess app",
     "game review",
     "chess puzzles",
     "opening repertoire",
@@ -45,8 +49,15 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
-      <body className="min-h-dvh">{children}</body>
+    // The inline script sets data-os on <html> before React hydrates.
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: platformScript }} />
+      </head>
+      <body className="min-h-dvh">
+        <PlatformAttribute />
+        {children}
+      </body>
     </html>
   );
 }

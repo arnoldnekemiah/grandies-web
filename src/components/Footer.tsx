@@ -1,7 +1,7 @@
 import Image from "next/image";
 import appIcon from "@/assets/brand/app-icon-64.png";
 import { site } from "@/lib/site";
-import { DownloadButton, ReleaseFacts } from "./DownloadButton";
+import { DownloadButton, OtherPlatformLink, ReleaseFacts } from "./DownloadButton";
 
 const credits = [
   { name: "Leela Chess Zero", href: "https://lczero.org", note: "the engine, GPL-3.0" },
@@ -23,12 +23,13 @@ export function Footer() {
           <h2 id="cta-title" className="mt-6 text-3xl font-bold tracking-tight text-balance sm:text-4xl">
             Your next game is waiting.
           </h2>
-          <p className="mt-3 max-w-xl text-steel">Free for every Mac. No account needed.</p>
+          <p className="mt-3 max-w-xl text-steel">Free for Mac and Windows. No account needed.</p>
           <div className="mt-8">
             <DownloadButton />
           </div>
           <div className="mt-4">
             <ReleaseFacts />
+            <OtherPlatformLink />
           </div>
         </div>
       </section>

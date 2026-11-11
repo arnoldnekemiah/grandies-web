@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* `win:` applies for visitors on Windows; see src/lib/platform.ts. */
+@custom-variant win (&:where([data-os="windows"] *));
+
 /* Colours from the app: Grandie red (the armour in the logo), steel greys
    (the king) and the app's dark surfaces. Red is kept for primary actions. */
 @theme {

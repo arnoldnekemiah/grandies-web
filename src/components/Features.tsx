@@ -48,8 +48,8 @@ const features: { icon: ComponentType<SVGProps<SVGSVGElement>>; title: string; t
   },
   {
     icon: CpuIcon,
-    title: "Runs on your Mac",
-    text: "Leela Chess Zero is built in and runs on your Mac's GPU through Metal. No account, no subscription, and your games stay on your computer.",
+    title: "Runs on your computer",
+    text: "Leela Chess Zero is built in and runs on your GPU, through Metal on a Mac and DirectML on Windows. No account, no subscription, and your games stay with you.",
   },
 ];
 
