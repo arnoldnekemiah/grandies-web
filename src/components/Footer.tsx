@@ -35,7 +35,7 @@ export function Footer() {
       </section>
 
       <div className="border-t border-line bg-surface">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 text-sm sm:px-6 md:grid-cols-[1fr_auto]">
+        <div className="mx-auto max-w-6xl px-4 py-12 text-sm sm:px-6">
           <div className="max-w-md">
             <p className="flex items-center gap-2 font-semibold">
               <Image src={appIcon} alt="" width={22} height={22} className="rounded-[5px]" />
@@ -66,23 +66,6 @@ export function Footer() {
               © {site.since} {site.company.name}. Free software under the GPL-3.0 licence.
             </p>
           </div>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-steel md:flex-col md:items-end">
-            <li>
-              <a href={site.releasesUrl} className="hover:text-text">
-                Releases
-              </a>
-            </li>
-            <li>
-              <a href={site.repoUrl} className="hover:text-text">
-                Source code
-              </a>
-            </li>
-            <li>
-              <a href={site.licenseUrl} className="hover:text-text">
-                Licence (GPL-3.0)
-              </a>
-            </li>
-          </ul>
         </div>
       </div>
     </footer>

@@ -5,15 +5,7 @@ import { ChevronDownIcon } from "./icons";
 const faqs: { q: string; a: ReactNode }[] = [
   {
     q: "Is Grandie Chess free?",
-    a: (
-      <>
-        Yes. It&apos;s free and open source under the GPL-3.0 licence, with no account, subscription or ads. The{" "}
-        <a href={site.repoUrl} className="text-text underline underline-offset-4">
-          source code is on GitHub
-        </a>
-        .
-      </>
-    ),
+    a: "Yes. It's free, with no account, subscription or ads.",
   },
   {
     q: "Who makes Grandie Chess?",
@@ -23,7 +15,7 @@ const faqs: { q: string; a: ReactNode }[] = [
         <a href={site.company.url} className="text-text underline underline-offset-4">
           {site.company.name}
         </a>
-        . It&apos;s open source, so anyone can read the code, report problems and suggest improvements on GitHub.
+        .
       </>
     ),
   },
@@ -49,7 +41,7 @@ const faqs: { q: string; a: ReactNode }[] = [
   },
   {
     q: "Where are my games stored?",
-    a: "In a database on your computer: in your user Library's Application Support folder on a Mac, and in your AppData folder on Windows. Your games are never uploaded anywhere. Apart from the downloads and imports you start, the app only goes online to check GitHub for updates.",
+    a: "In a database on your computer: in your user Library's Application Support folder on a Mac, and in your AppData folder on Windows. Your games are never uploaded anywhere. Apart from the downloads and imports you start, the app only goes online to check for updates.",
   },
 ];
 

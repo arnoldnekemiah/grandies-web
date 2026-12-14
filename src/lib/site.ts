@@ -9,7 +9,7 @@ export const site = {
   since: 2026,
   tagline: "Train chess on your Mac or PC with Leela Chess Zero",
   description:
-    "A free, open-source chess training app for macOS and Windows. Play human-like Maia opponents and Leela at your level, review every game, and train openings and tactics. Leela runs on your own GPU.",
+    "A free chess training app for macOS and Windows. Play human-like Maia opponents and Leela at your level, review every game, and train openings and tactics. Leela runs on your own GPU.",
   version: "0.2.0",
   minMacOS: "13",
   minWindows: "10",
@@ -18,9 +18,6 @@ export const site = {
     mac: `${releases}/latest/download/Grandie-Chess.dmg`,
     windows: `${releases}/latest/download/Grandie-Chess-Setup.exe`,
   },
-  releasesUrl: releases,
-  repoUrl: "https://github.com/Inad-Tech-World/grandie_chess",
-  licenseUrl: "https://github.com/Inad-Tech-World/grandie_chess/blob/main/LICENSE",
 } as const;
 
 /** The canonical origin, used for absolute URLs in metadata, the sitemap and

@@ -1,6 +1,6 @@
 # Grandie Chess website
 
-The landing page for [Grandie Chess](https://github.com/Inad-Tech-World/grandie_chess), a chess training app for macOS and Windows by [Ikondesoft Limited](https://www.ikondesoft.com). It's a single static page built with Next.js 16 (App Router), Tailwind CSS 4 and TypeScript, served at **https://grandies.ikondesoft.com** from Vercel.
+The landing page for Grandie Chess, a chess training app for macOS and Windows by [Ikondesoft Limited](https://www.ikondesoft.com). It's a single static page built with Next.js 16 (App Router), Tailwind CSS 4 and TypeScript, served at **https://grandies.ikondesoft.com** from Vercel.
 
 ## Develop
 

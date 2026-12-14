@@ -1,5 +1,4 @@
 import { type Platform, platformNames } from "@/lib/platform";
-import { site } from "@/lib/site";
 import { DownloadButton, ReleaseFacts } from "./DownloadButton";
 
 const guides: { platform: Platform; columns: string; steps: { title: string; text: string }[] }[] = [
@@ -79,13 +78,6 @@ export function Install() {
             </div>
           </div>
         ))}
-        <p className="mt-10 text-sm text-muted">
-          Older versions and release notes are on{" "}
-          <a href={site.releasesUrl} className="text-steel underline underline-offset-4 hover:text-text">
-            GitHub Releases
-          </a>
-          .
-        </p>
       </div>
     </section>
   );

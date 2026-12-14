@@ -2,9 +2,7 @@ import Image from "next/image";
 import logo from "@/assets/brand/grandie-logo.webp";
 import appIcon from "@/assets/brand/app-icon-64.png";
 import play from "@/assets/screenshots/play.webp";
-import { site } from "@/lib/site";
 import { DownloadButton, OtherPlatformLink, ReleaseFacts } from "./DownloadButton";
-import { GitHubIcon } from "./icons";
 import { Screenshot } from "./Screenshot";
 
 export function Hero() {
@@ -21,7 +19,7 @@ export function Hero() {
           <Image src={appIcon} alt="" width={56} height={56} className="mb-6 rounded-[13px] lg:hidden" />
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-line bg-raised/70 px-3 py-1 text-xs font-medium text-steel">
             <span className="size-1.5 rounded-full bg-grandie" />
-            Free and open source · for macOS and Windows
+            Free for macOS and Windows
           </p>
           <h1 className="text-4xl leading-[1.08] font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl">
             Get better at chess, with Leela as your coach.
@@ -31,15 +29,8 @@ export function Hero() {
             game, drill your openings and serve puzzles at your rating. The engine runs on your own GPU, so everything
             stays on your computer.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="mt-8">
             <DownloadButton />
-            <a
-              href={site.repoUrl}
-              className="inline-flex h-13 items-center justify-center gap-2 rounded-xl border border-line bg-raised/60 px-6 font-semibold text-text transition hover:border-white/20 hover:bg-raised"
-            >
-              <GitHubIcon className="size-5" />
-              View source
-            </a>
           </div>
           <div className="mt-4">
             <ReleaseFacts />

@@ -2,7 +2,6 @@ import Image from "next/image";
 import appIcon from "@/assets/brand/app-icon-64.png";
 import { site } from "@/lib/site";
 import { DownloadButton } from "./DownloadButton";
-import { GitHubIcon } from "./icons";
 
 const links = [
   { href: "#features", label: "Features" },
@@ -27,12 +26,6 @@ export function Nav() {
               </a>
             </li>
           ))}
-          <li>
-            <a href={site.repoUrl} className="flex items-center gap-1.5 transition hover:text-text">
-              <GitHubIcon className="size-4" />
-              GitHub
-            </a>
-          </li>
         </ul>
         <div className="ml-auto md:ml-0">
           <DownloadButton size="sm" />
