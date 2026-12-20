@@ -5,6 +5,9 @@ import { Hero } from "@/components/Hero";
 import { Install } from "@/components/Install";
 import { Nav } from "@/components/Nav";
 import { Showcase } from "@/components/Showcase";
+import { Ticker } from "@/components/Ticker";
+import { Tour } from "@/components/Tour";
+import { WhatsNew } from "@/components/WhatsNew";
 import { site } from "@/lib/site";
 
 const company = { "@type": "Organization", name: site.company.name, url: site.company.url };
@@ -42,8 +45,11 @@ export default function Home() {
       <Nav />
       <main id="main">
         <Hero />
+        <Ticker />
         <Features />
         <Showcase />
+        <Tour />
+        <WhatsNew />
         <Install />
         <Faq />
       </main>

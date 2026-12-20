@@ -15,6 +15,11 @@ export const metadata: Metadata = {
   keywords: [
     "chess",
     "chess training",
+    "chess coach",
+    "chess study",
+    "chess openings",
+    "chess endgames",
+    "tactics training",
     "Leela Chess Zero",
     "lc0",
     "Maia",
@@ -25,6 +30,8 @@ export const metadata: Metadata = {
     "game review",
     "chess puzzles",
     "opening repertoire",
+    "chess books",
+    "Stockfish",
   ],
   alternates: { canonical: "/" },
   openGraph: {

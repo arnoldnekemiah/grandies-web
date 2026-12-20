@@ -1,4 +1,6 @@
+import type { CSSProperties } from "react";
 import { type Platform, platformNames } from "@/lib/platform";
+import { site } from "@/lib/site";
 import { DownloadButton, ReleaseFacts } from "./DownloadButton";
 
 const guides: { platform: Platform; columns: string; steps: { title: string; text: string }[] }[] = [
@@ -48,14 +50,15 @@ export function Install() {
   return (
     <section id="install" aria-labelledby="install-title" className="border-t border-line bg-surface py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="max-w-2xl">
+        <div className="reveal max-w-2xl">
           <p className="text-sm font-semibold tracking-wide text-grandie uppercase">Install</p>
           <h2 id="install-title" className="mt-3 text-3xl font-bold tracking-tight text-balance sm:text-4xl">
             Up and running in a couple of minutes
           </h2>
           <p className="mt-4 text-lg text-steel text-pretty">
-            On first launch, Grandie downloads the neural networks it plays with (about 30 MB) and times your
-            computer to pick the fastest way to run Leela.
+            On first launch, Grandie downloads the neural networks it plays with and Stockfish, which coaches and
+            reviews your games (about {site.firstDownloadMB} MB in all), and times your computer to pick the fastest
+            way to run Leela.
           </p>
         </div>
         {guides.map(({ platform, columns, steps }) => (
@@ -63,8 +66,8 @@ export function Install() {
             <h3 className="text-xl font-bold tracking-tight">On {platformNames[platform]}</h3>
             <ol className={`mt-6 grid gap-4 ${columns}`}>
               {steps.map((s, i) => (
-                <li key={s.title} className="rounded-2xl border border-line bg-raised p-6">
-                  <span className="inline-flex size-8 items-center justify-center rounded-full bg-grandie-deep text-sm font-bold text-white">
+                <li key={s.title} style={{ "--i": i } as CSSProperties} className="card-glow reveal rounded-2xl border border-line bg-raised p-6">
+                  <span className="card-icon inline-flex size-8 items-center justify-center rounded-lg bg-grandie-deep font-mono text-sm font-bold text-white">
                     {i + 1}
                   </span>
                   <h4 className="mt-4 font-semibold">{s.title}</h4>

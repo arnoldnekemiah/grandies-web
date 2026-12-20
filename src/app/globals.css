@@ -19,6 +19,14 @@
 
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Helvetica, Arial,
     sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* Lets the frame's highlight travel round its border. */
+@property --sweep {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
 }
 
 @layer base {
@@ -49,15 +57,210 @@
 }
 
 @layer components {
-  /* A faint chessboard behind the hero, fading out towards the edges. */
+  /* A faint chessboard, fading out towards the edges. Its squares line up
+     with .knight-path, which is centred the same way. */
   .checker {
     background-image: conic-gradient(rgb(255 255 255 / 0.035) 25%, transparent 0 50%, rgb(255 255 255 / 0.035) 0 75%, transparent 0);
     background-size: 64px 64px;
+    background-position: 50% 0;
     mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black, transparent 75%);
+  }
+
+  /* Squares that light up one after another along a knight's route. */
+  .knight-path {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 1600px;
+    height: 960px;
+    translate: -50% 0;
+    mask-image: radial-gradient(ellipse 50% 24% at 50% 0%, black, transparent 85%);
+  }
+  .knight-path > span {
+    position: absolute;
+    width: 64px;
+    height: 64px;
+    background: radial-gradient(circle at 50% 50%, rgb(228 32 45 / 0.45), rgb(228 32 45 / 0.12) 70%);
+    box-shadow: inset 0 0 0 1px rgb(228 32 45 / 0.35);
+    opacity: 0;
+    animation: knight-hop 7.2s linear infinite;
   }
 
   .fade-up {
     animation: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  /* Red text with a light that passes over it now and then. */
+  .shine-text {
+    background: linear-gradient(100deg, #e4202d 0%, #e4202d 40%, #ff8a7a 50%, #e4202d 60%, #e4202d 100%);
+    background-size: 250% 100%;
+    background-clip: text;
+    color: transparent;
+    animation: text-shine 6s ease-in-out infinite;
+  }
+
+  /* --- Board frame round the screenshots ------------------------------- */
+  .board-frame {
+    position: relative;
+    border-radius: 22px;
+    border: 1px solid transparent;
+    padding: 26px 18px 30px 30px;
+    background:
+      conic-gradient(rgb(255 255 255 / 0.025) 25%, transparent 0 50%, rgb(255 255 255 / 0.025) 0 75%, transparent 0) 0 0 / 24px 24px padding-box,
+      linear-gradient(180deg, #16171b, #0f1013) padding-box,
+      conic-gradient(from var(--sweep), rgb(255 255 255 / 0.07) 0 55%, rgb(228 32 45 / 0.9) 70%, rgb(255 190 180 / 0.6) 76%, rgb(255 255 255 / 0.07) 90%) border-box;
+    box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.8), 0 0 0 1px rgb(0 0 0 / 0.4);
+    animation: sweep 9s linear infinite;
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.5s;
+  }
+  .board-frame:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 50px 90px -30px rgb(0 0 0 / 0.85), 0 0 60px -20px rgb(228 32 45 / 0.35);
+  }
+  .frame-files,
+  .frame-ranks {
+    position: absolute;
+    display: grid;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: rgb(143 149 161 / 0.55);
+    text-transform: lowercase;
+    pointer-events: none;
+    user-select: none;
+  }
+  .frame-files {
+    left: 30px;
+    right: 18px;
+    bottom: 8px;
+    grid-template-columns: repeat(8, 1fr);
+    text-align: center;
+  }
+  .frame-ranks {
+    top: 26px;
+    bottom: 30px;
+    left: 0;
+    width: 30px;
+    grid-template-rows: repeat(8, 1fr);
+    align-items: center;
+    text-align: center;
+  }
+  /* Viewfinder brackets at the corners; they open out on hover. */
+  .frame-corner {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border: 0 solid var(--color-grandie);
+    transition: translate 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+    pointer-events: none;
+  }
+  .frame-corner[data-c="tl"] { top: -7px; left: -7px; border-top-width: 2px; border-left-width: 2px; }
+  .frame-corner[data-c="tr"] { top: -7px; right: -7px; border-top-width: 2px; border-right-width: 2px; }
+  .frame-corner[data-c="bl"] { bottom: -7px; left: -7px; border-bottom-width: 2px; border-left-width: 2px; }
+  .frame-corner[data-c="br"] { bottom: -7px; right: -7px; border-bottom-width: 2px; border-right-width: 2px; }
+  .board-frame:hover .frame-corner[data-c="tl"] { translate: -4px -4px; }
+  .board-frame:hover .frame-corner[data-c="tr"] { translate: 4px -4px; }
+  .board-frame:hover .frame-corner[data-c="bl"] { translate: -4px 4px; }
+  .board-frame:hover .frame-corner[data-c="br"] { translate: 4px 4px; }
+
+  @media (max-width: 640px) {
+    .board-frame {
+      padding: 14px 10px 22px 22px;
+      border-radius: 16px;
+    }
+    .frame-files { left: 22px; right: 10px; bottom: 5px; font-size: 8px; }
+    .frame-ranks { top: 14px; bottom: 22px; width: 22px; font-size: 8px; }
+  }
+
+  /* --- Cards ------------------------------------------------------------ */
+  .card-glow {
+    position: relative;
+    isolation: isolate;
+    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.35s, background-color 0.35s;
+  }
+  .card-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(120% 80% at 0% 0%, rgb(228 32 45 / 0.14), transparent 55%);
+    opacity: 0;
+    transition: opacity 0.35s;
+  }
+  .card-glow:hover {
+    transform: translateY(-4px);
+    border-color: rgb(228 32 45 / 0.35);
+  }
+  .card-glow:hover::before {
+    opacity: 1;
+  }
+  .card-glow .card-icon {
+    transition: transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .card-glow:hover .card-icon {
+    transform: translateY(-2px) rotate(-8deg) scale(1.08);
+  }
+
+  /* --- Moving band of training modes ------------------------------------ */
+  .marquee {
+    mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 48s linear infinite;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* A light that crosses the download button on hover. */
+  .btn-shine {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .btn-shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.35) 50%, transparent 70%);
+    translate: -120% 0;
+    transition: translate 0.7s ease;
+  }
+  .btn-shine:hover::after {
+    translate: 120% 0;
+  }
+
+  /* The tour's progress bar under the current tab. */
+  .tour-progress {
+    transform-origin: left;
+    animation: tour-progress 6.5s linear both;
+  }
+  .tour:hover .tour-progress,
+  .tour:focus-within .tour-progress {
+    animation-play-state: paused;
+  }
+
+  /* How far down the page you are, along the bottom of the navigation bar. */
+  .scroll-progress {
+    position: absolute;
+    inset-inline: 0;
+    bottom: -1px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-grandie-deep), #ff8a7a);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+
+  /* A strip of board squares between sections. */
+  .rank-divider {
+    height: 12px;
+    background-image: conic-gradient(rgb(255 255 255 / 0.06) 25%, transparent 0 50%, rgb(255 255 255 / 0.06) 0 75%, transparent 0);
+    background-size: 12px 12px;
+    mask-image: linear-gradient(90deg, transparent, black 20%, black 80%, transparent);
   }
 
   /* FAQ disclosure marker. */
@@ -70,6 +273,44 @@
   details[open] .chevron {
     transform: rotate(180deg);
   }
+  details[open] {
+    background: rgb(255 255 255 / 0.015);
+  }
+}
+
+/* Scroll-driven entrances, where the browser supports them. Elsewhere
+   everything is simply shown. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal,
+    .reveal-left,
+    .reveal-right,
+    .reveal-zoom {
+      animation-duration: 1ms;
+      animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i, 0) * 6%) entry calc(70% + var(--i, 0) * 6%);
+    }
+    .reveal { animation-name: reveal-up; }
+    .reveal-left { animation-name: reveal-left; }
+    .reveal-right { animation-name: reveal-right; }
+    .reveal-zoom { animation-name: reveal-zoom; }
+
+    .scroll-progress {
+      animation: grow-x linear both;
+      animation-timeline: scroll(root);
+    }
+
+    /* The hero screenshot starts tipped back, like a board on a table, and
+       straightens as the page scrolls. */
+    .hero-tilt {
+      transform-origin: 50% 0;
+      animation: tilt-flat linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 70vh;
+    }
+  }
 }
 
 @keyframes fade-up {
@@ -78,15 +319,92 @@
     transform: translateY(16px);
   }
 }
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(48px);
+    filter: blur(6px);
+  }
+}
+@keyframes reveal-left {
+  from {
+    opacity: 0;
+    transform: translateX(-56px);
+  }
+}
+@keyframes reveal-right {
+  from {
+    opacity: 0;
+    transform: translateX(56px);
+  }
+}
+@keyframes reveal-zoom {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(24px);
+  }
+}
+@keyframes tilt-flat {
+  from {
+    transform: perspective(2200px) rotateX(16deg) scale(0.95);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes knight-hop {
+  0% { opacity: 0; }
+  3% { opacity: 1; }
+  14% { opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes text-shine {
+  0%, 40% { background-position: 100% 0; }
+  70%, 100% { background-position: 0% 0; }
+}
+@keyframes sweep {
+  to { --sweep: 360deg; }
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+@keyframes grow-x {
+  to { transform: scaleX(1); }
+}
+@keyframes tour-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .fade-up {
+  .fade-up,
+  .shine-text,
+  .board-frame,
+  .marquee-track,
+  .knight-path > span {
     animation: none;
   }
-  .chevron {
+  .marquee-track {
+    flex-wrap: wrap;
+    width: auto;
+    justify-content: center;
+  }
+  .marquee-copy {
+    display: none;
+  }
+  .tour-progress {
+    animation: none;
+    transform: scaleX(1);
+  }
+  .chevron,
+  .board-frame,
+  .card-glow,
+  .card-glow .card-icon,
+  .frame-corner,
+  .btn-shine::after {
     transition: none !important;
   }
 }

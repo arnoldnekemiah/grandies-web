@@ -35,10 +35,10 @@ export default function OpengraphImage() {
             {site.name}
           </div>
           <div style={{ display: "flex", fontSize: 34, color: "#aaafb8", marginTop: 24, lineHeight: 1.3 }}>
-            Play Maia and Leela at your level, review every game, train openings and tactics.
+            A coach that shows you on the board. Study openings, patterns and endgames.
           </div>
           <div style={{ display: "flex", fontSize: 24, color: "#8f95a1", marginTop: 40 }}>
-            by {site.company.name}
+            v{site.version} · by {site.company.name}
           </div>
         </div>
         <img

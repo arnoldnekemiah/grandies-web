@@ -30,7 +30,7 @@ export function Screenshot({
         preload={preload}
         quality={85}
         placeholder="blur"
-        className="h-auto w-full drop-shadow-[0_24px_48px_rgb(0_0_0/0.55)]"
+        className="h-auto w-full drop-shadow-[0_18px_36px_rgb(0_0_0/0.5)]"
       />
     </div>
   );

@@ -19,7 +19,7 @@ function Button({ platform, large }: { platform: Platform; large: boolean }) {
   return (
     <a
       href={site.downloads[platform]}
-      className={`inline-flex items-center justify-center gap-2 rounded-xl bg-grandie-deep font-semibold text-white shadow-[0_8px_30px_-8px_rgb(228_32_45/0.6)] transition hover:bg-grandie active:bg-grandie-darker ${
+      className={`btn-shine inline-flex items-center justify-center gap-2 rounded-xl bg-grandie-deep font-semibold text-white shadow-[0_8px_30px_-8px_rgb(228_32_45/0.6)] transition hover:bg-grandie active:bg-grandie-darker ${
         large ? "h-13 px-6 text-base" : "h-9 px-3.5 text-sm"
       }`}
     >
@@ -29,7 +29,7 @@ function Button({ platform, large }: { platform: Platform; large: boolean }) {
   );
 }
 
-/** Links straight to the installer in the newest published GitHub release:
+/** Links straight to the installer in the newest published release:
  *  the DMG or the Windows setup program. Without `platform`, it is the one
  *  for the visitor's system. */
 export function DownloadButton({ size = "lg", platform }: { size?: "sm" | "lg"; platform?: Platform }) {

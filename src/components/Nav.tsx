@@ -5,7 +5,8 @@ import { DownloadButton } from "./DownloadButton";
 
 const links = [
   { href: "#features", label: "Features" },
-  { href: "#screenshots", label: "Screenshots" },
+  { href: "#tour", label: "Tour" },
+  { href: "#whats-new", label: "What's new" },
   { href: "#install", label: "Install" },
   { href: "#faq", label: "FAQ" },
 ];
@@ -17,11 +18,17 @@ export function Nav() {
         <a href="#top" className="flex items-center gap-2.5 font-semibold tracking-tight">
           <Image src={appIcon} alt="" width={30} height={30} className="rounded-[7px]" />
           {site.name}
+          <span className="hidden rounded-md border border-line px-1.5 py-0.5 font-mono text-[10px] font-medium text-muted sm:inline">
+            v{site.version}
+          </span>
         </a>
         <ul className="ml-auto hidden items-center gap-6 text-sm text-steel md:flex">
           {links.map((l) => (
             <li key={l.href}>
-              <a href={l.href} className="transition hover:text-text">
+              <a
+                href={l.href}
+                className="relative transition after:absolute after:inset-x-0 after:-bottom-1.5 after:h-px after:origin-left after:scale-x-0 after:bg-grandie after:transition-transform after:duration-300 hover:text-text hover:after:scale-x-100"
+              >
                 {l.label}
               </a>
             </li>
@@ -31,6 +38,7 @@ export function Nav() {
           <DownloadButton size="sm" />
         </div>
       </nav>
+      <div aria-hidden="true" className="scroll-progress" />
     </header>
   );
 }

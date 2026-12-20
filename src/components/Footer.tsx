@@ -6,24 +6,30 @@ import { DownloadButton, OtherPlatformLink, ReleaseFacts } from "./DownloadButto
 const credits = [
   { name: "Leela Chess Zero", href: "https://lczero.org", note: "the engine, GPL-3.0" },
   { name: "Maia Chess", href: "https://maiachess.com", note: "the human-like networks" },
-  { name: "Lichess", href: "https://database.lichess.org", note: "puzzles and opening names, CC0" },
+  { name: "Stockfish", href: "https://stockfishchess.org", note: "the coach's engine, GPL-3.0" },
+  { name: "Lichess", href: "https://lichess.org", note: "puzzles, opening names and the opening explorer" },
+  { name: "PGN Mentor", href: "https://www.pgnmentor.com", note: "master games" },
   { name: "chessground", href: "https://github.com/lichess-org/chessground", note: "the board, GPL-3.0" },
 ];
 
 export function Footer() {
   return (
     <footer>
+      <div aria-hidden="true" className="rank-divider" />
       <section aria-labelledby="cta-title" className="relative isolate overflow-hidden border-t border-line">
+        <div aria-hidden="true" className="checker absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_60%_80%_at_50%_100%,black,transparent_75%)]" />
         <div
           aria-hidden="true"
           className="absolute bottom-[-40%] left-1/2 -z-10 h-[420px] w-[760px] -translate-x-1/2 rounded-full bg-grandie/15 blur-[110px]"
         />
-        <div className="mx-auto flex max-w-6xl flex-col items-center px-4 py-20 text-center sm:px-6 md:py-24">
-          <Image src={appIcon} alt="" width={64} height={64} className="rounded-[15px]" />
+        <div className="reveal-zoom mx-auto flex max-w-6xl flex-col items-center px-4 py-20 text-center sm:px-6 md:py-24">
+          <Image src={appIcon} alt="" width={64} height={64} className="rounded-[15px] shadow-[0_0_40px_rgb(228_32_45/0.45)]" />
           <h2 id="cta-title" className="mt-6 text-3xl font-bold tracking-tight text-balance sm:text-4xl">
             Your next game is waiting.
           </h2>
-          <p className="mt-3 max-w-xl text-steel">Free for Mac and Windows. No account needed.</p>
+          <p className="mt-3 max-w-xl text-steel">
+            Free for Mac and Windows, with a coach that shows you every move. No account needed.
+          </p>
           <div className="mt-8">
             <DownloadButton />
           </div>
@@ -60,7 +66,7 @@ export function Footer() {
               ))}
             </p>
             <p className="mt-3 leading-relaxed text-muted">
-              Grandie Chess isn&apos;t affiliated with Lichess, Chess.com or the Leela Chess Zero project.
+              Grandie Chess isn&apos;t affiliated with Lichess, Chess.com, PGN Mentor or the Leela Chess Zero and Stockfish projects.
             </p>
             <p className="mt-6 text-muted">
               © {site.since} {site.company.name}. Free software under the GPL-3.0 licence.
